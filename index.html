@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>Songui² — La voix de nos communautés</title>
+  <style>
+    :root {
+      --navy:#101b35; --navy2:#172747; --blue:#2878f0; --cyan:#21c4cf;
+      --ink:#172033; --muted:#758198; --line:#e7ebf2; --paper:#f4f6fa;
+      --white:#fff; --green:#19a875; --shadow:0 12px 35px rgba(20,35,65,.08);
+    }
+    .congo-banner {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(
+    125deg,
+    #009543 0%,
+    #FBDE4A 26%,
+    #DC241F 50%,
+    #007FFF 74%,
+    #F7D618 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.congo-flags {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.flag-svg {
+  width: 72px;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    .topbar{height:70px;background:var(--navy);color:#fff;display:flex;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #0b15352b}
+    .top-inner{width:min(1180px,94%);margin:auto;display:flex;align-items:center;gap:26px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:220px}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 5px 16px #21c4cf45}
+    .brand-name{font-weight:850;font-size:22px;letter-spacing:-.8px}.brand-name sup{font-size:12px;color:var(--cyan);margin-left:2px}
+    .search{flex:1;max-width:480px;position:relative}
+    .search input{width:100%;border:1px solid #ffffff20;background:#ffffff12;color:white;border-radius:14px;padding:12px 16px 12px 42px;outline:none}
+    .search input::placeholder{color:#c4cce0}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:27px;color:#c4cce0}
+    .top-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+    .top-pill{border:1px solid #ffffff35;background:transparent;color:#fff;border-radius:12px;padding:9px 13px}
+    .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd27d,#f28a69);color:#472b24;font-weight:800;flex:none}
+    .layout{width:min(1180px,94%);margin:28px auto;display:grid;grid-template-columns:230px minmax(0,1fr) 260px;gap:22px;align-items:start}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+    .sidebar{padding:16px;position:sticky;top:92px}
+    .side-link{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#536078;padding:12px;border-radius:12px;text-align:left;font-weight:650;margin:2px 0}
+    .side-link .ico{width:23px;text-align:center;font-size:19px}
+    .side-link.active,.side-link:hover{background:#edf4ff;color:var(--blue)}
+    .side-note{margin:20px 8px 4px;color:var(--muted);font-size:12px;line-height:1.6}
+    .main{min-width:0}
+    .welcome{background:linear-gradient(115deg,#142443,#1b4778 65%,#147c8b);border-radius:20px;padding:24px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+    .welcome:after{content:"²";position:absolute;right:25px;top:-35px;font-size:190px;font-weight:900;color:#ffffff0d}
+    .eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#9be9e9;font-weight:800}
+    .welcome h1{font-size:27px;margin:9px 0 7px;letter-spacing:-.7px;position:relative;z-index:1}
+    .welcome p{margin:0;color:#d9e7f7;max-width:470px;line-height:1.55;font-size:14px;position:relative;z-index:1}
+    .composer{padding:17px;margin-bottom:18px}
+    .composer-head{display:flex;gap:12px;align-items:center}
+    .composer textarea{width:100%;resize:vertical;min-height:75px;border:0;outline:0;padding:9px 0;color:var(--ink)}
+    .composer textarea::placeholder{color:#929caf}
+    .composer-bottom{border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .composer-hint{font-size:12px;color:var(--muted)}
+    .primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:750;box-shadow:0 5px 14px #2878f02b}
+    .primary:hover{background:#1767dc}
+    .feed-head{display:flex;justify-content:space-between;align-items:center;margin:20px 3px 12px}
+    .feed-head h2{font-size:17px;margin:0}.feed-head span{font-size:12px;color:var(--muted)}
+    .post{padding:17px;margin-bottom:14px}
+    .post-head{display:flex;align-items:center;gap:11px}
+    .post-meta{min-width:0;flex:1}.post-name{font-weight:800;font-size:14px}.verified{color:var(--blue);font-size:12px}
+    .post-handle{color:var(--muted);font-size:12px;margin-top:3px}
+    .post-time{color:#9aa3b3;font-size:12px}
+    .post-text{font-size:14px;line-height:1.65;margin:15px 0 13px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .post-image{width:100%;max-height:300px;object-fit:cover;border-radius:14px;background:#edf1f7;margin-bottom:12px}
+    .post-actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:11px}
+    .action{border:0;background:transparent;color:#69758b;padding:7px 10px;border-radius:9px;font-size:13px}
+    .action:hover{background:#f1f5fb}.action.liked{color:#e34f75}
+    .comment-box{display:none;margin-top:12px;gap:8px}.comment-box.show{display:flex}
+    .comment-box input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}
+    .comment-list{font-size:12px;color:#59657b;margin-top:10px;line-height:1.6}
+    .rightcol{display:grid;gap:16px;position:sticky;top:92px}
+    .right-card{padding:17px}.right-card h3{margin:0 0 14px;font-size:15px}
+    .trend{padding:10px 0;border-top:1px solid var(--line)}.trend:first-of-type{border-top:0}
+    .trend small{color:var(--muted);font-size:11px}.trend strong{display:block;font-size:13px;margin:3px 0}
+    .person{display:flex;align-items:center;gap:10px;padding:9px 0}
+    .person-info{flex:1;min-width:0}.person-info strong{display:block;font-size:12px}.person-info small{color:var(--muted);font-size:11px}
+    .follow{border:1px solid #cfe0ff;color:var(--blue);background:#f4f8ff;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:750}
+    .footer-note{font-size:11px;color:#9aa3b3;line-height:1.7;padding:0 4px}
+    .empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 17px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:13px}
+    .toast.show{opacity:1}
+    @media(max-width:980px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}.brand{min-width:180px}}
+    @media(max-width:650px){.topbar{height:62px}.top-inner{gap:10px}.brand{min-width:0}.brand-name{font-size:19px}.search{display:none}.top-pill{padding:8px 10px;font-size:12px}.layout{display:block;width:94%;margin:16px auto}.sidebar{position:static;display:flex;overflow:auto;padding:7px;margin-bottom:14px;gap:3px}.side-link{width:auto;white-space:nowrap;padding:9px 11px;font-size:12px}.side-link .ico{font-size:16px}.side-note{display:none}.welcome{padding:20px}.welcome h1{font-size:23px}.composer,.post{padding:14px}.post-actions{justify-content:space-between}.action{padding:7px 5px;font-size:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#" aria-label="Accueil Songui²">
+        <span class="brand-mark">S²</span><span class="brand-name">Songui<sup>2</sup></span>
+      </a>
+      <label class="search"><input id="searchInput" type="search" placeholder="Rechercher une publication, un sujet..."></label>
+      <div class="top-actions"><button class="top-pill" id="loginBtn">Se connecter</button><div class="avatar" title="Profil de démonstration">A</div></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel sidebar">
+      <button class="side-link active" data-filter="all"><span class="ico">⌂</span> Fil d'actualité</button>
+      <button class="side-link" data-filter="popular"><span class="ico">♨</span> Tendances</button>
+      <button class="side-link" data-filter="community"><span class="ico">◎</span> Communauté</button>
+      <button class="side-link" id="profileNav"><span class="ico">♙</span> Mon profil</button>
+      <div class="side-note">Songui² est un espace de partage et de découverte pour les communautés congolaises et la diaspora.</div>
+    </aside>
+
+    <main class="main">
+      <section class="welcome">
+        <img src="logo.jpg" alt="logo" style="max-width: 120px; height: auto; border-radius: 12px;">
+        <div class="congo-banner">
+  <div class="congo-flags">
+    <!-- Drapeau de la République du Congo (vert / jaune / rouge en diagonale) -->
+    <svg class="flag-svg" viewBox="0 0 300 200" aria-label="Drapeau de la République du Congo">
+      <rect width="300" height="200" fill="#009543"/>
+      <polygon points="95,200 205,0 300,0 190,200" fill="#FBDE4A"/>
+      <polygon points="190,200 300,0 300,200" fill="#DC241F"/>
+    </svg>
+
+    <!-- Drapeau de la République démocratique du Congo (bleu ciel / jaune / rouge en diagonale) -->
+    <svg class="flag-svg" viewBox="0 0 300 200" aria-label="Drapeau de la République démocratique du Congo">
+      <rect width="300" height="200" fill="#007FFF"/>
+      <polygon points="0,155 230,0 300,0 300,45 70,200 0,200" fill="#F7D618"/>
+      <polygon points="0,170 252,0 300,0 300,30 48,200 0,200" fill="#CE1021"/>
+      <polygon points="58,24 71,64 113,64 79,89 92,129 58,104 24,129 37,89 3,64 45,64" fill="#F7D618"/>
+    </svg>
+  </div>
+</div>
+
+        <div class="eyebrow">Une communauté • Plusieurs voix</div>
+        <h1>Bienvenue sur Songui²</h1>
+        <p>Les idées circulent, les cultures se rencontrent et nos communautés prennent la parole. Ici, chaque voix compte.</p>
+      </section>
+
+      <section class="panel composer">
+        <div class="composer-head">
+          <div class="avatar">A</div>
+          <textarea id="postText" maxlength="500" placeholder="Quoi de neuf dans ta communauté ? Partage une idée..."></textarea>
+        </div>
+        <div class="composer-bottom"><span class="composer-hint">500 caractères maximum</span><button class="primary" id="publishBtn">Publier</button></div>
+      </section>
+
+      <div class="feed-head"><h2 id="feedTitle">Fil d'actualité</h2><span id="postCount">Publications récentes</span></div>
+      <section id="feed" aria-live="polite"></section>
+    </main>
+
+    <aside class="rightcol">
+      <section class="panel right-card">
+        <h3>À la une</h3>
+        <div class="trend"><small>Communauté · Sujet du jour</small><strong>#CultureCongolaise</strong><small>Découvrir et partager nos cultures</small></div>
+        <div class="trend"><small>Communauté · Discussion</small><strong>#Diaspora</strong><small>Les Congolais partout dans le monde</small></div>
+        <div class="trend"><small>Communauté · Créativité</small><strong>#TalentsDuCongo</strong><small>Musique, sport, art et entrepreneuriat</small></div>
+      </section>
+      <section class="panel right-card">
+        <h3>À découvrir</h3>
+        <div class="person"><div class="avatar">M</div><div class="person-info"><strong>Mbote Culture</strong><small>Culture & traditions</small></div><button class="follow">Suivre</button></div>
+        <div class="person"><div class="avatar" style="background:linear-gradient(135deg,#a5d6ff,#9a8bff)">J</div><div class="person-info"><strong>Jeunesse Active</strong><small>Initiatives & projets</small></div><button class="follow">Suivre</button></div>
+        <div class="person"><div class="avatar" style="background:linear-gradient(135deg,#a8e6c6,#f3d47a)">T</div><div class="person-info"><strong>Talents du 242</strong><small>Créateurs & artistes</small></div><button class="follow">Suivre</button></div>
+      </section>
+      <div class="footer-note">Songui² · Première maquette de démonstration<br>Les comptes et publications affichés ici sont fictifs.</div>
+    </aside>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const starterPosts = [
+      {id:1,name:"Mbote Culture",handle:"@mboteculture",initial:"M",time:"À l'instant",text:"Mbote na bino nyonso ! Bienvenue dans cet espace où nos cultures, nos idées et nos talents peuvent se rencontrer. 🇨🇬",likes:12,comments:["Une très belle initiative !"]},
+      {id:2,name:"Junior K.",handle:"@juniork",initial:"J",time:"Il y a 12 min",text:"La force d'une communauté, c'est aussi sa capacité à s'entraider. Quels projets aimeriez-vous voir grandir dans nos quartiers et dans la diaspora ?",likes:8,comments:[]},
+      {id:3,name:"Talents du 242",handle:"@talents242",initial:"T",time:"Il y a 35 min",text:"Musique, sport, entrepreneuriat, technologie, cuisine… Faisons découvrir les talents de chez nous. #TalentsDuCongo",likes:21,comments:["On valide !","Il faut mettre les jeunes en avant."]}
+    ];
+    let posts = JSON.parse(localStorage.getItem("songui2_posts") || "null") || starterPosts;
+    let activeFilter = "all";
+    const feed = document.getElementById("feed");
+    const postText = document.getElementById("postText");
+    const searchInput = document.getElementById("searchInput");
+
+    function save(){ localStorage.setItem("songui2_posts", JSON.stringify(posts)); }
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200);}
+    function render(){
+      const term=searchInput.value.trim().toLowerCase();
+      let visible=posts.filter(p=>(p.text+" "+p.name+" "+p.handle).toLowerCase().includes(term));
+      if(activeFilter==="popular") visible=visible.filter(p=>p.likes>=10);
+      document.getElementById("feedTitle").textContent=activeFilter==="popular"?"Publications populaires":activeFilter==="community"?"Communauté":"Fil d'actualité";
+      document.getElementById("postCount").textContent=visible.length+" publication(s)";
+      if(!visible.length){feed.innerHTML='<div class="panel empty">Aucune publication trouvée. Essaie un autre mot-clé.</div>';return;}
+      feed.innerHTML=visible.map(p=>`
+        <article class="panel post" data-id="${p.id}">
+          <div class="post-head"><div class="avatar">${escapeHTML(p.initial||"S")}</div><div class="post-meta"><div class="post-name">${escapeHTML(p.name)} <span class="verified">●</span></div><div class="post-handle">${escapeHTML(p.handle)}</div></div><span class="post-time">${escapeHTML(p.time)}</span></div>
+          <div class="post-text">${escapeHTML(p.text)}</div>
+          <div class="post-actions">
+            <button class="action like-btn ${p.liked?"liked":""}" data-action="like">♥ ${p.likes} J'aime</button>
+            <button class="action" data-action="comment">▢ ${p.comments.length} Commentaire(s)</button>
+            <button class="action" data-action="share">↗ Partager</button>
+          </div>
+          <div class="comment-box"><input type="text" maxlength="180" placeholder="Écrire un commentaire..."><button class="primary" data-action="send-comment">Envoyer</button></div>
+          ${p.comments.length?`<div class="comment-list">${p.comments.map(c=>"💬 "+escapeHTML(c)).join("<br>")}</div>`:""}
+        </article>`).join("");
+    }
+    document.getElementById("publishBtn").addEventListener("click",()=>{
+      const text=postText.value.trim();
+      if(!text){toast("Écris quelque chose avant de publier.");postText.focus();return;}
+      posts.unshift({id:Date.now(),name:"Mon profil",handle:"@moi",initial:"A",time:"À l'instant",text,likes:0,comments:[]});
+      save();postText.value="";activeFilter="all";document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));render();toast("Ta publication est ajoutée sur cet appareil !");
+    });
+    feed.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-action]");if(!btn)return;
+      const article=btn.closest(".post");const p=posts.find(x=>x.id===Number(article.dataset.id));if(!p)return;
+      const action=btn.dataset.action;
+      if(action==="like"){p.liked=!p.liked;p.likes+=p.liked?1:-1;save();render();}
+      if(action==="comment"){article.querySelector(".comment-box").classList.toggle("show");article.querySelector(".comment-box input").focus();}
+      if(action==="send-comment"){const input=article.querySelector(".comment-box input");const value=input.value.trim();if(!value){toast("Écris ton commentaire.");return;}p.comments.push(value);save();render();toast("Commentaire ajouté.");}
+      if(action==="share"){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast("Lien copié !")).catch(()=>toast("Copie le lien depuis la barre d'adresse."));}else toast("Copie le lien depuis la barre d'adresse.");}
+    });
+    searchInput.addEventListener("input",render);
+    document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+      activeFilter=btn.dataset.filter;document.querySelectorAll(".side-link").forEach(b=>b.classList.toggle("active",b===btn));render();
+    }));
+    document.querySelectorAll(".follow").forEach(btn=>btn.addEventListener("click",()=>{btn.textContent=btn.textContent==="Suivre"?"Suivi":"Suivre";btn.style.background=btn.textContent==="Suivi"?"#e9f8f2":"#f4f8ff";btn.style.color=btn.textContent==="Suivi"?"#16845f":"#2878f0";}));
+    document.getElementById("loginBtn").addEventListener("click",()=>toast("La création de vrais comptes sera ajoutée dans une prochaine étape."));
+    document.getElementById("profileNav").addEventListener("click",()=>toast("Le profil personnel sera développé dans la prochaine version."));
+    render();
+  </script>
+</body>
+</html>
