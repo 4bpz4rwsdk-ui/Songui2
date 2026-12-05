@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription - Songui²</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<h2>Créer un compte</h2>
+<form id="registerForm">
+<div>
+<label for="email">Email :</label>
+<input type="email" id="email" required>
+</div>
+
+
+<div>
+<label for="password">Mot de passe :</label>
+<input type="password" id="password" required>
+</div>
+
+
+<button type="submit">S'inscrire</button>
+</form>
+<p id="message"></p>
+<script>
+const SUPABASE_URL = 'TON_URL_SUPABASE_ICI';
+const SUPABASE_ANON_KEY = 'TA_CLE_PUBLIQUE_SUPABASE_ICI';
+const supabase = supabase.createClient(https://bsjjkjxcjxksjhqshnfs.supabase.co);
+const form = document.getElementById('sb_publishable_p8gMYJwHjykQHzogdogxew_ZrkVRFF5');
+const message = document.getElementById('message');
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+const email = document.getElementById('email').value;
+const password = document.getElementById('password').value;
+const { data, error } = await supabase.auth.signUp({
+email: email,
+password: password,
+});
+if (error) {
+message.textContent = 'Erreur : ' + error.message;
+} else {
+message.textContent = 'Inscription réussie ! Vérifie tes e-mails.';
+}
+});
+</script>
+</body>
+</html>
