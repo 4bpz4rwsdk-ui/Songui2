@@ -3,7 +3,7 @@ const app = express();
 const PORT = 3000;
 
 app.use(express.json());
-
+app.use(express.static('.'));
 const friends = ["Alice", "Bob", "Charlie"];
 
 app.get('/api/friends', (req, res) => {
