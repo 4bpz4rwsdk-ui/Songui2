@@ -25,10 +25,10 @@
 </form>
 <p id="message"></p>
 <script>
-const SUPABASE_URL = 'TON_URL_SUPABASE_ICI';
-const SUPABASE_ANON_KEY = 'TA_CLE_PUBLIQUE_SUPABASE_ICI';
-const supabase = supabase.createClient(https://bsjjkjxcjxksjhqshnfs.supabase.co);
-const form = document.getElementById('sb_publishable_p8gMYJwHjykQHzogdogxew_ZrkVRFF5');
+const SUPABASE_URL = 'https://bsjjkjxcjxksjhqshnfs.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_p8gMYJwHjykQHzogdogxew_ZrkVRFF5';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const form = document.getElementById('registerForm');
 const message = document.getElementById('message');
 form.addEventListener('submit', async (e) => {
 e.preventDefault();
